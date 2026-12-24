@@ -189,6 +189,9 @@ const SWAP_MOTIONS: Record<string, MotionClip> = {
   flutter: FLUTTER,
 };
 
+/** The shared presets without the wink: both eyes of these models are one image, so it only half-closed both (owner, 12/24). Voice cues still turn wink into smile. */
+const { wink: _noWink, ...SHARED_EXPRESSIONS } = EXPRESSIONS;
+
 /** Vertical distance from the middle line of `brows` / `brows_smile` to `brows_worried`, [canvas x, px] (measured on the images). */
 const TO_WORRIED: Record<string, [number, number][]> = {
   brows: [[1072, 5.3], [1084, 7.2], [1108, 8.2], [1120, 7], [1132, 4.5], [1144, 0.5], [1156, -4.3], [1288, -8.1], [1300, -3], [1312, -0.7], [1324, 2], [1336, 4.7], [1348, 7.2], [1360, 7.4], [1372, 5.1], [1384, 4.1]],
@@ -851,7 +854,7 @@ export function buildSwapRig(spec: PartsSpec, man: PackedManifest, opt: AutoRigO
         ...(has('face_gloom') && voidEyes ? { dark: { label: '闇（影＋虚無目）', p: { 'exp:gloom': 1, 'exp:void': 1 } } } : {}),
         brow_up: { label: '眉上げ', p: { browY: 1 } },
         brow_down: { label: '眉下げ', p: { browY: -1 } },
-        ...EXPRESSIONS,
+        ...SHARED_EXPRESSIONS,
         // this mouth grows steadily with mouthOpen: 0.85 draws the 86 % open mouth that 0.6 gave before (lipsync, 12/22)
         surprise: { ...EXPRESSIONS.surprise, p: { ...EXPRESSIONS.surprise.p, mouthOpen: 0.85 } },
       },

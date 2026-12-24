@@ -1,8 +1,9 @@
 // Dev-server plugin: serves models/<name>/ read-only to the studio and keeps the packed parts
 // (build/) fresh. GET /models/<name>/build/manifest.json re-packs any part whose source image
 // changed (only changed parts are re-cropped), so new deliveries show up on reload.
+// GET /models/index.json: the names of the models that can be opened, read from the folders on every request.
 import type { Plugin } from 'vite';
-import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
 import { packModel } from './pack-model';
 
@@ -11,6 +12,19 @@ const TYPES: Record<string, string> = { '.png': 'image/png', '.json': 'applicati
 // source/base.png or, after a canvas extension, source/base-<height>.png: the picture behind 元絵 / 差分.
 const ALLOWED = [/^build\//, /^spec\/parts\.json$/, /^source\/base(-\d+)?\.png$/, /^rig\.layered\.json$/];
 export const isServed = (rel: string): boolean => ALLOWED.some(r => r.test(rel));
+
+/** Folders of `modelsDir` with a parts list, its base picture and at least one part image (a public clone has specs without images). */
+export function listModels(modelsDir: string): string[] {
+  if (!existsSync(modelsDir)) return [];
+  return readdirSync(modelsDir).filter(name => {
+    const dir = join(modelsDir, name);
+    if (!/^[\w-]+$/.test(name) || !existsSync(join(dir, 'spec/parts.json')) || !existsSync(join(dir, 'parts'))) return false;
+    try {
+      const source = (JSON.parse(readFileSync(join(dir, 'spec/parts.json'), 'utf8')) as { canvas: { source: string } }).canvas.source;
+      return existsSync(join(dir, source)) && readdirSync(join(dir, 'parts')).some(f => f.endsWith('.png'));
+    } catch { return false; } // a broken parts list: the server log tells, the others stay selectable
+  }).sort();
+}
 
 export function modelsPlugin(root: string): Plugin {
   const modelsDir = join(root, 'models');
@@ -25,6 +39,11 @@ export function modelsPlugin(root: string): Plugin {
         }
       }
       server.middlewares.use((req, res, next) => {
+        if (req.method === 'GET' && /^\/models\/index\.json(\?|$)/.test(req.url ?? '')) {
+          res.setHeader('Content-Type', 'application/json');
+          res.setHeader('Cache-Control', 'no-cache');
+          return res.end(JSON.stringify(listModels(modelsDir)));
+        }
         const m = /^\/models\/([\w-]+)\/([^?#]+)/.exec(req.url ?? '');
         if (!m || req.method !== 'GET') return next();
         const [, name, rel] = m;

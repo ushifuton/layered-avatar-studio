@@ -80,6 +80,13 @@ section { border-top: 1px solid var(--line); padding: 10px 0; }
 button { background: #2f333c; color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 4px 9px; cursor: pointer; font: inherit; }
 button:hover { border-color: #4b5160; }
 button:disabled { opacity: 0.45; cursor: default; }
+select { flex: 1; min-width: 0; background: #2f333c; color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; font: inherit; }
+.bg-list { list-style: none; margin: 4px 0; padding: 0; max-height: 184px; overflow-y: auto; }
+.bg-list li { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; }
+.bg-list li > button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 3px; text-align: left; }
+.bg-list li > .mini { flex: none; }
+.bg-list img { flex: none; width: 52px; height: 32px; object-fit: cover; border-radius: 3px; }
+.bg-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-bg-fit] button, [data-brightness] button { flex: none; white-space: nowrap; }
 button.on { background: #2b4a63; border-color: var(--accent); }
 button.mini { padding: 1px 6px; font-size: 11px; font-weight: normal; }

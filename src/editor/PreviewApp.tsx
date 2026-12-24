@@ -16,6 +16,7 @@ import { LayeredRenderer } from '../engine/renderer';
 import { createPortableRig, parseRig, serializeRig, summarizeRig } from '../engine/rig-io';
 import type { AutoRigOptions, LayeredRig } from '../engine/rig-types';
 import { TalkClient, type TalkState } from '../live/talk-client';
+import { deletePicture, storePicture, storedPictures } from './bg-store';
 import { clearMeshOverlay, deformerChainOf, drawMeshOverlay } from './mesh-overlay';
 
 type Compare = 'none' | 'base' | 'diff';
@@ -46,11 +47,21 @@ const BG_FITS: [BgFit, string, string][] = [
   ['contain', '全体表示', '切り取らずに、画像の全体を収める。余白が出ることがある'],
   ['none', '原寸', '拡大も縮小もせず、中央に置く。大きい画像ははみ出す分が切れる'],
 ];
+/** `id`: its number in the browser's store; a preset has none, nor a picture that could not be stored. */
+type BgImage = { url: string; name: string; id?: number };
 /** Background pictures that come with the app (public/backgrounds/), for every model. */
-type BgImage = { url: string; name: string };
 const BG_PRESETS: BgImage[] = [
   { url: '/backgrounds/flandre-room.jpg', name: 'フランの部屋' },
 ];
+/** The picture shown last, for every model: a preset by its address, an imported one by its number, and how it fits. */
+const BG_SHOWN = 'las.bgImage';
+function lastBgImage(): { key: string | number; fit: BgFit } | null {
+  if (isBgChoice(new URLSearchParams(location.search).get('bg'))) return null; // the address wins, as for the other backgrounds
+  try {
+    const s = JSON.parse(localStorage.getItem(BG_SHOWN) ?? 'null') as { key: string | number; fit: BgFit } | null;
+    return s && BG_FITS.some(([k]) => k === s.fit) ? s : null;
+  } catch { return null; }
+}
 /** ?bg=none|checker|gray|green|art wins over the choice remembered for this model. */
 function initialBg(model: string): BgChoice | null {
   const url = new URLSearchParams(location.search).get('bg');
@@ -164,33 +175,59 @@ export function PreviewApp({ model }: { model: string }) {
   const autoRigOptRef = useRef(autoRigOpt); autoRigOptRef.current = autoRigOpt;
   /** Painted background parts of the model: opaque over the whole canvas, so nothing is transparent while they are drawn. */
   const artIds = useMemo(() => (loaded ? loaded.spec.parts.filter(p => p.role === 'background' && loaded.images.has(p.id)).map(p => p.id) : []), [loaded]);
+  /** Models of the server for the select, each one a folder under models/; the one shown is always among them. */
+  const [models, setModels] = useState<string[]>([model]);
+  useEffect(() => {
+    if (!SHOW_UI) return;
+    fetch('/models/index.json').then(r => r.json()).then((names: string[]) => setModels([...new Set([...names, model])].sort())).catch(() => { /* no list: only the one shown */ });
+  }, [model]);
+  const openModel = (name: string) => {
+    const url = new URL(location.href);
+    url.searchParams.set('model', name);
+    location.assign(url);
+  };
+
   /**
-   * Background picture, a preset or an imported one: a plain <img> behind the canvas, for this page only (never stored, no part of the model, not in
-   * the PNG export). While it is on, the page draws the figure alone; `bg` and `hidden` stay as chosen, so off = as before.
+   * Background picture, a preset or an imported one: a plain <img> behind the canvas (no part of the model, not in the PNG export).
+   * Imported ones are kept in the browser (bg-store.ts) and come back with the next page, as does the one shown. While it is on, the page draws the figure alone; `bg` and `hidden` stay as chosen, so off = as before.
    */
   const [bgImage, setBgImage] = useState<BgImage | null>(null);
-  const [imported, setImported] = useState<BgImage | null>(null); // kept while a preset is shown
+  const [imported, setImported] = useState<BgImage[]>([]); // listed until they are deleted
   const [bgImageOn, setBgImageOn] = useState(false);
   const [bgFit, setBgFit] = useState<BgFit>('cover');
   const [bgStatus, setBgStatus] = useState('');
   const bgInput = useRef<HTMLInputElement>(null);
   const imageShown = bgImageOn && bgImage !== null;
   const bgPick = useRef(0); // the last background picked wins over a picture still loading
-  /** Shows the picture once it is decoded; if it cannot be, the background stays as it is. True = shown. */
+  /** Shows the picture once it is decoded; if it cannot be, the background stays as it is. True = it is a picture. */
   const showBgImage = async (image: BgImage): Promise<boolean> => {
     const pick = ++bgPick.current, probe = new Image();
     probe.src = image.url;
     const ok = await probe.decode().then(() => true, () => false);
-    if (pick !== bgPick.current) return false;
-    if (ok) { setBgImage(image); setBgImageOn(true); }
-    setBgStatus(ok ? '' : `「${image.name}」は画像として読み込めませんでした`);
+    if (pick === bgPick.current) {
+      if (ok) { setBgImage(image); setBgImageOn(true); }
+      setBgStatus(ok ? '' : `「${image.name}」は画像として読み込めませんでした`);
+    }
     return ok;
   };
   const loadBgImage = async (file: File | undefined) => {
     if (!file) return;
-    const image = { url: URL.createObjectURL(file), name: file.name };
+    const image: BgImage = { url: URL.createObjectURL(file), name: file.name };
     if (!await showBgImage(image)) { URL.revokeObjectURL(image.url); return; }
-    setImported(old => { if (old) URL.revokeObjectURL(old.url); return image; });
+    const id = await storePicture(file.name, file).catch(() => undefined);
+    const kept = { ...image, id };
+    setImported(all => [...all.filter(i => id === undefined || i.id !== id), kept]); // the list may have been read from the store meanwhile
+    setBgImage(shown => (shown === image ? kept : shown));
+    if (id === undefined) setBgStatus(`「${file.name}」はブラウザに保存できなかったため、このページを閉じるまでの表示になります`);
+  };
+  /** Takes an imported picture off the list; if it is the one shown, the background chosen before comes back. */
+  const deleteBgImage = (image: BgImage) => {
+    bgPick.current++;
+    setImported(all => all.filter(i => i !== image));
+    if (bgImage === image) { setBgImage(null); setBgImageOn(false); }
+    setBgStatus('');
+    URL.revokeObjectURL(image.url);
+    if (image.id !== undefined) deletePicture(image.id).catch(() => setBgStatus(`「${image.name}」をブラウザの保存から消せませんでした。再読み込みすると一覧に戻ります`));
   };
   const dropBgImage = SHOW_UI ? {
     onDragOver: (e: React.DragEvent) => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); },
@@ -223,6 +260,30 @@ export function PreviewApp({ model }: { model: string }) {
     const c = loaded && initialBg(model);
     if (c) chooseBg(c === 'art' && artIds.length === 0 ? 'gray' : c);
   }, [loaded !== null, model]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the stored pictures, then the one shown last; after the effect above, which picks the background without a picture
+  const [stored, setStored] = useState(false);
+  useEffect(() => {
+    if (!SHOW_UI) return;
+    storedPictures().then(all => setImported(now => {
+      const old = all.filter(p => !now.some(i => i.id === p.id)).map(p => ({ id: p.id, name: p.name, url: URL.createObjectURL(p.blob) }));
+      return [...old, ...now];
+    })).catch(() => { /* no store (private window): the pictures last as long as the page */ }).finally(() => setStored(true));
+  }, []);
+  useEffect(() => {
+    const last = stored && loaded ? lastBgImage() : null;
+    const image = last && [...BG_PRESETS, ...imported].find(i => (i.id ?? i.url) === last.key);
+    if (image) { setBgFit(last.fit); void showBgImage(image); }
+  }, [stored, loaded !== null]); // eslint-disable-line react-hooks/exhaustive-deps
+  const wasShown = useRef(false); // only a picture taken away here is forgotten, not one that never came up (?bg=)
+  useEffect(() => {
+    if (!imageShown && !wasShown.current) return;
+    wasShown.current = imageShown;
+    const key = bgImage && (bgImage.id ?? (BG_PRESETS.includes(bgImage) ? bgImage.url : null));
+    try {
+      if (imageShown && key !== null) localStorage.setItem(BG_SHOWN, JSON.stringify({ key, fit: bgFit }));
+      else localStorage.removeItem(BG_SHOWN);
+    } catch { /* private window: just not remembered */ }
+  }, [imageShown, bgImage, bgFit]);
   useEffect(() => { document.documentElement.classList.toggle('bg-none', bgChoice === 'none'); }, [bgChoice]);
   const pngRef = useRef<((area: 'canvas' | 'view') => Promise<{ blob: Blob; width: number; height: number }>) | null>(null);
   const [pngStatus, setPngStatus] = useState('');
@@ -422,10 +483,10 @@ export function PreviewApp({ model }: { model: string }) {
     if (!cur) return;
     const auto = buildAutoRig(cur.spec, cur.manifest, DEFAULT_AUTORIG);
     const fresh = createPortableRig(auto, {
-      // swap models (flandre) bring their own chains; tenshi keeps TENSHI_CHAINS
+      // swap models (flandre) bring their own chains, expressions and motions; tenshi keeps the shared ones
       physics: auto.physics ?? { chains: TENSHI_CHAINS, settings: { intensity: 1, wind: 0 } },
-      expressions: EXPRESSIONS,
-      motions: ALL_MOTIONS,
+      expressions: auto.expressions ?? EXPRESSIONS,
+      motions: auto.motions ?? ALL_MOTIONS,
       parameters: PARAMS,
     });
     syncDriverFromRig(fresh);
@@ -782,7 +843,13 @@ export function PreviewApp({ model }: { model: string }) {
         </button>
       )}
       {SHOW_UI && <aside id="menu" className="panel" hidden={!menuOpen}>
-        <h1>tenshi プレビュー <small>工程5・{loaded ? RIG_SOURCE_LABEL[loaded.rigSource] : '読み込み中'}</small></h1>
+        <h1>Layered Avatar Studio <small>工程5・{loaded ? RIG_SOURCE_LABEL[loaded.rigSource] : '読み込み中'}</small></h1>
+        <label className="row" data-model>
+          <span className="lbl">モデル</span>
+          <select value={model} title="models/ にあるモデル。選ぶと、そのモデルで読み込み直す" onChange={e => openModel(e.target.value)}>
+            {models.map(m => <option key={m} value={m}>{m}</option>)}
+          </select>
+        </label>
         {loaded?.staleReport && (
           <p className="rig-stale-warning" role="alert" data-rig-stale="true">
             ⚠ rig.layered.json が古い（{loaded.staleReport.reasons.join(' / ')}）。自動リグで表示中。<code>npm run export-rig -- models/{model}</code> で作り直してください。
@@ -811,12 +878,6 @@ export function PreviewApp({ model }: { model: string }) {
           </div>
           <div className="row wrap" data-bg-image>
             <span className="lbl">背景の画像</span>
-            {BG_PRESETS.map(p => (
-              <button key={p.url} className={imageShown && bgImage.url === p.url ? 'on' : ''} title={`背景の画像を「${p.name}」にする`} onClick={() => void showBgImage(p)}>{p.name}</button>
-            ))}
-            {imported && (
-              <button className={imageShown && bgImage.url === imported.url ? 'on' : ''} title={imported.name} onClick={() => void showBgImage(imported)}>取り込んだ画像</button>
-            )}
             <button onClick={() => bgInput.current?.click()} title="画像ファイルを選ぶ。画面へドラッグ＆ドロップしてもよい">取り込み</button>
             <input ref={bgInput} type="file" accept="image/*" style={{ display: 'none' }}
               onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; void loadBgImage(f); }} />
@@ -824,6 +885,19 @@ export function PreviewApp({ model }: { model: string }) {
               <button className={imageShown ? 'on' : ''} title={`${bgImage.name}。オフにすると、上で選んでいる背景に戻る`} onClick={() => setBgImageOn(on => !on)}>{imageShown ? 'オン' : 'オフ'}</button>
             )}
           </div>
+          <ul className="bg-list" data-bg-list>
+            {[...BG_PRESETS, ...imported].map(p => (
+              <li key={p.url}>
+                <button className={imageShown && bgImage === p ? 'on' : ''} title={`背景の画像を「${p.name}」にする`} onClick={() => void showBgImage(p)}>
+                  <img src={p.url} alt="" draggable={false} /><span>{p.name}</span>
+                </button>
+                {!BG_PRESETS.includes(p) && (
+                  <button className="mini" aria-label={`「${p.name}」を削除`} title="一覧から外す。元のファイルは消えない" onClick={() => deleteBgImage(p)}>削除</button>
+                )}
+              </li>
+            ))}
+          </ul>
+          {imported.length > 0 && <p className="hint">取り込んだ画像は、削除するまでこのブラウザに残る。</p>}
           <div className="row" data-bg-fit>
             <span className="lbl">画像の合わせ方</span>
             {BG_FITS.map(([k, label, title]) => (

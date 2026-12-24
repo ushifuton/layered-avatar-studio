@@ -9,6 +9,7 @@ import { EXPRESSIONS, MotionDriver, softLimit, softLimitInput } from '../src/eng
 import { createPortableRig, parseRig, serializeRig, validateRig } from '../src/engine/rig-io';
 import { LipTrack, VOWEL_SHAPES, parseVowelTimeline } from '../src/engine/lipsync';
 import { SWAP_CHAINS, isSwapModel } from '../src/engine/autorig-swap';
+import { parseCues } from '../src/engine/talk';
 import { PNG } from 'pngjs';
 
 vi.setConfig({ testTimeout: 20_000 }); // the longest ones step many minutes of idle: 4.5–6 s here, over the default 5 s on a busy PC
@@ -326,9 +327,14 @@ describe.skipIf(!ready)('flandre swap rig', () => {
   describe('smile expression', () => {
     const GROUPS = { eyes: ['eyes_lash', 'eyes_half', 'eyes_closed', 'eyes_smile'], mouth: ['mouth', 'mouth_open', 'mouth_smile'], brows: ['brows', 'brows_smile'] };
 
-    it('is a preset of this rig only, on top of the shared ones', () => {
-      expect(Object.keys(rig.expressions!)).toEqual(expect.arrayContaining(['smile', 'smug', 'wink']));
+    it('is a preset of this rig only, on top of the shared ones without the wink (12/24)', () => {
+      const own = Object.keys(rig.expressions!);
+      expect(own).toHaveLength(21);
+      expect(own).toEqual(expect.arrayContaining(['smile', ...Object.keys(EXPRESSIONS).filter(k => k !== 'wink')]));
+      expect(own).not.toContain('wink');
       expect(new MotionDriver(1).expressions.smile).toBeUndefined();
+      expect(EXPRESSIONS.wink).toBeDefined(); // tenshi keeps it
+      expect(parseCues([{ t: 0, expression: 'wink' }], rig.expressions!)).toMatchObject({ cues: [{ t: 0, expression: 'smile' }], warnings: [] }); // as before
     });
 
     it('goes in and out without a see-through frame, with or without a blink, and ends on one image each', () => {
