@@ -1,0 +1,135 @@
+{
+ "_note": "Written by spec/normalize-turn-parts.py: alpha-weighted centroid (alpha > 128) of each frontal head layer and the displacement of its turned counterpart, canvas px. gen-parts.mjs copies it into parts.json as turnKeyforms.",
+ "L": {
+  "face_base": {
+   "front": [
+    1240.2,
+    415.9
+   ],
+   "dx": -15.3,
+   "dy": 34.7
+  },
+  "eyes": {
+   "front": [
+    1238.2,
+    458.3
+   ],
+   "dx": -32.0,
+   "dy": -9.7
+  },
+  "brows": {
+   "front": [
+    1230.8,
+    373.4
+   ],
+   "dx": -31.5,
+   "dy": -10.8
+  },
+  "mouth": {
+   "front": [
+    1246.5,
+    579.8
+   ],
+   "dx": -65.3,
+   "dy": -5.7
+  },
+  "hair_back": {
+   "front": [
+    1248.0,
+    365.6
+   ],
+   "dx": 17.0,
+   "dy": 110.8
+  },
+  "hair_side": {
+   "front": [
+    1318.6,
+    458.1
+   ],
+   "dx": 35.8,
+   "dy": -12.2
+  },
+  "bangs": {
+   "front": [
+    1238.5,
+    293.9
+   ],
+   "dx": 0.7,
+   "dy": 43.0
+  },
+  "hat": {
+   "front": [
+    1302.7,
+    149.6
+   ],
+   "dx": -0.5,
+   "dy": -0.3
+  }
+ },
+ "R": {
+  "face_base": {
+   "front": [
+    1240.2,
+    415.9
+   ],
+   "dx": 10.1,
+   "dy": -6.0
+  },
+  "eyes": {
+   "front": [
+    1238.2,
+    458.3
+   ],
+   "dx": 62.6,
+   "dy": -7.8
+  },
+  "brows": {
+   "front": [
+    1230.8,
+    373.4
+   ],
+   "dx": 74.1,
+   "dy": 0.3
+  },
+  "mouth": {
+   "front": [
+    1246.5,
+    579.8
+   ],
+   "dx": 84.8,
+   "dy": -9.1
+  },
+  "hair_back": {
+   "front": [
+    1248.0,
+    365.6
+   ],
+   "dx": -29.2,
+   "dy": 6.9
+  },
+  "hair_side": {
+   "front": [
+    1318.6,
+    458.1
+   ],
+   "dx": 8.2,
+   "dy": 24.7
+  },
+  "bangs": {
+   "front": [
+    1238.5,
+    293.9
+   ],
+   "dx": -0.0,
+   "dy": 38.9
+  },
+  "hat": {
+   "front": [
+    1302.7,
+    149.6
+   ],
+   "dx": -1.9,
+   "dy": -2.0
+  }
+ }
+}

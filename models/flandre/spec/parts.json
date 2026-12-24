@@ -1,0 +1,3016 @@
+{
+  "schemaVersion": 3,
+  "project": "flandre",
+  "status": "stage-2 normalized + rig2 head-turn keyforms (hat-on base)",
+  "canvas": {
+    "aspect": "4:3",
+    "recommended": [
+      2496,
+      1872
+    ],
+    "max": [
+      4096,
+      3072
+    ],
+    "source": "source/base-1872.png",
+    "fallbackBackground": "#c9cad0",
+    "rois": {
+      "head": [
+        700,
+        208,
+        1100,
+        1100
+      ],
+      "torso": [
+        725,
+        772,
+        1100,
+        1100
+      ],
+      "face": [
+        1000,
+        528,
+        480,
+        330
+      ],
+      "eyes": [
+        1025,
+        613,
+        415,
+        115
+      ],
+      "brows": [
+        1055,
+        553,
+        360,
+        65
+      ],
+      "mouth": [
+        1185,
+        758,
+        125,
+        70
+      ],
+      "hat": [
+        835,
+        168,
+        885,
+        465
+      ]
+    },
+    "genAspects": [
+      "1:1",
+      "2:3",
+      "3:2",
+      "3:4",
+      "4:3",
+      "9:16",
+      "16:9"
+    ]
+  },
+  "align": {
+    "ccMin": {
+      "ecc": 0.9,
+      "ecc_edge": 0.85,
+      "variant_anchor": 0.9,
+      "identity": 0
+    },
+    "maxScaleDeviation": 0.03,
+    "maxAttempts": 2
+  },
+  "conventions": {
+    "side": "image (L = viewer's left). Map tracking eyeLOpen/eyeROpen etc. to image sides in stage 6.",
+    "zStep": 10,
+    "fileName": "parts/<id>.png (RGBA, 2496x1872: F1 canvas + 208 rows at the top)",
+    "rawFileName": "parts/raw/decomp-*/{layer,face,hair}_p*.png",
+    "roiFormat": "[x, y, w, h] in canvas pixels (2496x1872)",
+    "marginPxBasis": "2496x1872"
+  },
+  "anchors": {
+    "waist_center": "center of the skirt waistband (body rotation pivot)",
+    "neck_base": "base of the neck above the collar opening (head rotation pivot)",
+    "head_center": "center of the face ellipse",
+    "eye_center_L": "center of the image-left eye",
+    "eye_center_R": "center of the image-right eye",
+    "mouth_center": "center of the closed mouth line",
+    "hair_root_back": "crown of the head where back hair originates",
+    "hair_root_side": "upper root of the side hair locks",
+    "ponytail_root": "attachment root of the viewer-right side ponytail at the red hair tie",
+    "bangs_root": "hairline root of the bangs",
+    "hat_center": "center of the mob cap brim",
+    "necktie_center": "knot of the yellow necktie",
+    "skirt_waist": "skirt waistband line center",
+    "wing_root_L": "attachment point of the viewer-left crystal wing branch behind the shoulder",
+    "wing_root_R": "attachment point of the viewer-right crystal wing branch behind the shoulder"
+  },
+  "anchorPoints": {
+    "waist_center": [
+      1240,
+      1403
+    ],
+    "neck_base": [
+      1245,
+      918
+    ],
+    "head_center": [
+      1240,
+      653
+    ],
+    "eye_center_L": [
+      1124,
+      672
+    ],
+    "eye_center_R": [
+      1352,
+      660
+    ],
+    "mouth_center": [
+      1247,
+      788
+    ],
+    "hair_root_back": [
+      1235,
+      308
+    ],
+    "hair_root_side": [
+      1240,
+      418
+    ],
+    "ponytail_root": [
+      1585,
+      443
+    ],
+    "bangs_root": [
+      1236,
+      383
+    ],
+    "hat_center": [
+      1245,
+      388
+    ],
+    "necktie_center": [
+      1236,
+      1033
+    ],
+    "skirt_waist": [
+      1240,
+      1403
+    ],
+    "wing_root_L": [
+      935,
+      943
+    ],
+    "wing_root_R": [
+      1575,
+      948
+    ]
+  },
+  "jawLine": [
+    [
+      1130,
+      802
+    ],
+    [
+      1140,
+      808
+    ],
+    [
+      1160,
+      820
+    ],
+    [
+      1177,
+      828
+    ],
+    [
+      1200,
+      838
+    ],
+    [
+      1220,
+      846
+    ],
+    [
+      1240,
+      853
+    ],
+    [
+      1250,
+      854.5
+    ],
+    [
+      1262,
+      851
+    ],
+    [
+      1280,
+      844
+    ],
+    [
+      1300,
+      834
+    ],
+    [
+      1320,
+      821
+    ],
+    [
+      1340,
+      809
+    ],
+    [
+      1365,
+      790
+    ]
+  ],
+  "turnKeyforms": {
+    "L": {
+      "face_base": {
+        "front": [
+          1240.2,
+          623.9
+        ],
+        "dx": -15.3,
+        "dy": 34.7
+      },
+      "eyes": {
+        "front": [
+          1238.2,
+          666.3
+        ],
+        "dx": -32,
+        "dy": -9.7
+      },
+      "brows": {
+        "front": [
+          1230.8,
+          581.4
+        ],
+        "dx": -31.5,
+        "dy": -10.8
+      },
+      "mouth": {
+        "front": [
+          1246.5,
+          787.8
+        ],
+        "dx": -65.3,
+        "dy": -5.7
+      },
+      "hair_back": {
+        "front": [
+          1248,
+          573.6
+        ],
+        "dx": 17,
+        "dy": 110.8
+      },
+      "hair_side": {
+        "front": [
+          1318.6,
+          666.1
+        ],
+        "dx": 35.8,
+        "dy": -12.2
+      },
+      "bangs": {
+        "front": [
+          1238.5,
+          501.9
+        ],
+        "dx": 0.7,
+        "dy": 43
+      },
+      "hat": {
+        "front": [
+          1302.7,
+          357.6
+        ],
+        "dx": -0.5,
+        "dy": -0.3
+      }
+    },
+    "R": {
+      "face_base": {
+        "front": [
+          1240.2,
+          623.9
+        ],
+        "dx": 10.1,
+        "dy": -6
+      },
+      "eyes": {
+        "front": [
+          1238.2,
+          666.3
+        ],
+        "dx": 62.6,
+        "dy": -7.8
+      },
+      "brows": {
+        "front": [
+          1230.8,
+          581.4
+        ],
+        "dx": 74.1,
+        "dy": 0.3
+      },
+      "mouth": {
+        "front": [
+          1246.5,
+          787.8
+        ],
+        "dx": 84.8,
+        "dy": -9.1
+      },
+      "hair_back": {
+        "front": [
+          1248,
+          573.6
+        ],
+        "dx": -29.2,
+        "dy": 6.9
+      },
+      "hair_side": {
+        "front": [
+          1318.6,
+          666.1
+        ],
+        "dx": 8.2,
+        "dy": 24.7
+      },
+      "bangs": {
+        "front": [
+          1238.5,
+          501.9
+        ],
+        "dx": 0,
+        "dy": 38.9
+      },
+      "hat": {
+        "front": [
+          1302.7,
+          357.6
+        ],
+        "dx": -1.9,
+        "dy": -2
+      }
+    }
+  },
+  "extractGroups": {
+    "decomp_f1": {
+      "owner": "agy",
+      "members": [
+        "background",
+        "wing_left",
+        "wing_right"
+      ],
+      "roi": "full",
+      "method": "generate_hidden",
+      "desc": "NB3 Layer Decomposition F1 (4 full-canvas 2496x1664 layers: background, left wing, right wing, character)",
+      "hidden": [
+        "background behind wings/character",
+        "wing roots behind hair/shoulders"
+      ],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": false,
+      "cut": null
+    },
+    "decomp_f2": {
+      "owner": "agy",
+      "members": [
+        "face_base",
+        "eyes",
+        "brows",
+        "mouth"
+      ],
+      "roi": "head",
+      "method": "generate_hidden",
+      "desc": "NB3 Layer Decomposition F2 on head ROI (2048x2048 -> 1100x1100 @ 700,0: background, face_base with neck, eyes, brows, mouth)",
+      "hidden": [
+        "forehead and skull under hair",
+        "skin behind eyes/brows/mouth"
+      ],
+      "align": "identity",
+      "maxGenRatio": 0.5,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": false,
+      "cut": null
+    },
+    "decomp_f3": {
+      "owner": "agy",
+      "members": [
+        "hair_back",
+        "hair_side",
+        "bangs",
+        "hat"
+      ],
+      "roi": "head",
+      "method": "generate_hidden",
+      "desc": "NB3 Layer Decomposition F3 on head ROI (2048x2048 -> 1100x1100 @ 700,0: background, hair_back, hair_side, bangs, hat)",
+      "hidden": [
+        "hair behind head",
+        "bangs crown under hat"
+      ],
+      "align": "identity",
+      "maxGenRatio": 0.5,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": false,
+      "cut": null
+    },
+    "decomp_f6": {
+      "owner": "agy",
+      "members": [
+        "torso",
+        "skirt",
+        "necktie"
+      ],
+      "roi": "torso",
+      "method": "generate_hidden",
+      "desc": "NB3 Layer Decomposition F6 on torso ROI (2048x2048 -> 1100x1100 @ 725,564: background, torso unit, skirt, necktie)",
+      "hidden": [
+        "blouse/vest behind necktie",
+        "torso/legs behind skirt waistband"
+      ],
+      "align": "identity",
+      "maxGenRatio": 0.35,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": false,
+      "cut": null
+    },
+    "decomp_vclosed": {
+      "owner": "agy",
+      "members": [
+        "eyes_closed",
+        "brows_closed"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on closed-eyes variant head ROI (layer_p03=eyes_closed, layer_p04=brows_closed)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vhalf": {
+      "owner": "agy",
+      "members": [
+        "eyes_half",
+        "brows_half"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on half-eyes variant head ROI (layer_p03=eyes_half, layer_p04=brows_half)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vopen": {
+      "owner": "agy",
+      "members": [
+        "mouth_open",
+        "brows_open"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on open-mouth variant head ROI (layer_p05=mouth_open, layer_p04=brows_open)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vsmile": {
+      "owner": "muse",
+      "members": [
+        "eyes_smile",
+        "brows_smile",
+        "mouth_smile"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on smile variant head ROI (layer_p03=eyes_smile, layer_p04=brows_smile, layer_p05=mouth_smile)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vworried": {
+      "owner": "muse",
+      "members": [
+        "brows_worried"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on worried-brow variant head ROI (layer_p04=brows_worried)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vjito": {
+      "owner": "muse",
+      "members": [
+        "eyes_jito"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on jito-eye variant head ROI (layer_p03=eyes_jito)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vmouth": {
+      "owner": "muse",
+      "members": [
+        "mouth_flat",
+        "mouth_smirk",
+        "brows_angry"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on two closed-mouth variants of the head ROI (flat: layer_p05=mouth_flat, layer_p04=brows_angry; smirk: layer_p05=mouth_smirk)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vtear": {
+      "owner": "muse",
+      "members": [
+        "eyes_teary"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on teary-eye variant head ROI (layer_p03=eyes_teary)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_vsweat": {
+      "owner": "muse",
+      "members": [
+        "sweat_big",
+        "sweat_small"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on two sweat variants of the head ROI (sweat-big: layer_p06=sweat_big; sweat-small: layer_p06=sweat_small)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_turnL": {
+      "owner": "agy",
+      "members": [
+        "face_base_tL",
+        "eyes_tL",
+        "brows_tL",
+        "mouth_tL",
+        "hair_back_tL",
+        "hair_side_tL",
+        "bangs_tL",
+        "hat_tL"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on turned-left head ROI (decomp-turnL face_p02..p05, hair_p02..p04 + decomp-turnL-hatfix hair_p05)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    },
+    "decomp_turnR": {
+      "owner": "agy",
+      "members": [
+        "face_base_tR",
+        "eyes_tR",
+        "brows_tR",
+        "mouth_tR",
+        "hair_back_tR",
+        "hair_side_tR",
+        "bangs_tR",
+        "hat_tR"
+      ],
+      "roi": "head",
+      "method": "generate_variant",
+      "desc": "NB3 Layer Decomposition on turned-right head ROI (decomp-turnR face_p02..p05, hair_p02..p05)",
+      "hidden": [],
+      "align": "identity",
+      "maxGenRatio": 1,
+      "split": "layer_decomp",
+      "ccMin": null,
+      "review": true,
+      "cut": null
+    }
+  },
+  "parts": [
+    {
+      "id": "root",
+      "zIndex": null,
+      "parentId": null,
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "waist_center",
+        "params": [
+          "weightShift",
+          "bodyY"
+        ],
+        "physics": null,
+        "notes": "whole-model translation/sway"
+      }
+    },
+    {
+      "id": "body_group",
+      "zIndex": null,
+      "parentId": "root",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "waist_center",
+        "params": [
+          "bodyAngleX",
+          "bodyAngleY",
+          "bodyAngleZ",
+          "breath"
+        ],
+        "physics": null,
+        "notes": "upper-body warp and roll around waist_center"
+      }
+    },
+    {
+      "id": "wings_group",
+      "zIndex": null,
+      "parentId": "body_group",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "waist_center",
+        "params": [
+          "bodyAngleX",
+          "bodyAngleZ",
+          "breath"
+        ],
+        "physics": null,
+        "notes": "crystal wings parented to upper torso"
+      }
+    },
+    {
+      "id": "head_group",
+      "zIndex": null,
+      "parentId": "body_group",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "rotation",
+        "pivot": "neck_base",
+        "params": [
+          "angleZ"
+        ],
+        "physics": null,
+        "notes": "head roll; child face_group handles angleX/angleY"
+      }
+    },
+    {
+      "id": "face_group",
+      "zIndex": null,
+      "parentId": "head_group",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head turn ellipsoid warp; inner face features get extra parallax"
+      }
+    },
+    {
+      "id": "eyes_group",
+      "zIndex": null,
+      "parentId": "face_group",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "eyeLOpen",
+          "eyeROpen",
+          "eyeSmile",
+          "gazeX",
+          "gazeY"
+        ],
+        "physics": null,
+        "notes": "combined left+right eyes with discrete open/half/closed swap variants"
+      }
+    },
+    {
+      "id": "mouth_group",
+      "zIndex": null,
+      "parentId": "face_group",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "mouth_center",
+        "params": [
+          "mouthOpen",
+          "mouthForm"
+        ],
+        "physics": null,
+        "notes": "closed smile base + discrete open-mouth swap variant"
+      }
+    },
+    {
+      "id": "hat_group",
+      "zIndex": null,
+      "parentId": "face_group",
+      "role": "group",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "none",
+        "owner": null
+      },
+      "rigHints": {
+        "deformer": "rotation",
+        "pivot": "hat_center",
+        "params": [
+          "hatSway"
+        ],
+        "physics": {
+          "input": [
+            "angleX",
+            "angleZ"
+          ],
+          "segments": 1,
+          "stiffness": "high",
+          "drag": 0.6
+        },
+        "notes": "mob cap + red ribbon; slight secondary lag behind head"
+      }
+    },
+    {
+      "id": "background",
+      "zIndex": 0,
+      "parentId": "root",
+      "role": "background",
+      "clipTo": null,
+      "defaultVisible": true,
+      "optional": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f1",
+        "roi": "full",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "none",
+        "pivot": null,
+        "params": [],
+        "physics": null,
+        "notes": "plain light-gray backdrop with floor shadow (Canvas A, RGB->RGBA); hide for transparent OBS streaming"
+      }
+    },
+    {
+      "id": "wing_left",
+      "zIndex": 10,
+      "parentId": "wings_group",
+      "role": "accessory",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f1",
+        "roi": "full",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.2,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "rotation",
+        "pivot": "wing_root_L",
+        "params": [
+          "breath",
+          "bodyAngleZ"
+        ],
+        "physics": {
+          "input": [
+            "bodyAngleX",
+            "bodyAngleZ",
+            "weightShift"
+          ],
+          "segments": 2,
+          "stiffness": "mid",
+          "drag": 0.45
+        },
+        "notes": "viewer-left crystal wing (Canvas A); gentle breathing/sway around wing_root_L"
+      }
+    },
+    {
+      "id": "wing_right",
+      "zIndex": 20,
+      "parentId": "wings_group",
+      "role": "accessory",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f1",
+        "roi": "full",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.2,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "rotation",
+        "pivot": "wing_root_R",
+        "params": [
+          "breath",
+          "bodyAngleZ"
+        ],
+        "physics": {
+          "input": [
+            "bodyAngleX",
+            "bodyAngleZ",
+            "weightShift"
+          ],
+          "segments": 2,
+          "stiffness": "mid",
+          "drag": 0.45
+        },
+        "notes": "viewer-right crystal wing (Canvas A); gentle breathing/sway around wing_root_R"
+      }
+    },
+    {
+      "id": "torso",
+      "zIndex": 30,
+      "parentId": "body_group",
+      "role": "torso",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f6",
+        "roi": "torso",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [
+          "skirt",
+          "necktie",
+          "face_base",
+          "hair_side"
+        ],
+        "maxGenRatio": 0.35,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "waist_center",
+        "params": [
+          "bodyAngleX",
+          "bodyAngleY",
+          "bodyAngleZ",
+          "breath"
+        ],
+        "physics": null,
+        "notes": "upper-body unit: skin (neck/chest/arms/legs) + blouse + frilled collar + vest (Canvas C). External wing stubs masked via decomp-f1 char silhouette; top edge cleaned in P0"
+      }
+    },
+    {
+      "id": "skirt",
+      "zIndex": 40,
+      "parentId": "body_group",
+      "role": "cloth_physics",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f6",
+        "roi": "torso",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.2,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "chain",
+        "pivot": "skirt_waist",
+        "params": [
+          "skirtSway"
+        ],
+        "physics": {
+          "input": [
+            "bodyAngleX",
+            "bodyAngleZ",
+            "weightShift"
+          ],
+          "segments": 3,
+          "stiffness": "mid",
+          "drag": 0.4
+        },
+        "notes": "red skirt with white frilled hem and waistband (Canvas C)"
+      }
+    },
+    {
+      "id": "necktie",
+      "zIndex": 50,
+      "parentId": "body_group",
+      "role": "accessory",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f6",
+        "roi": "torso",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "chain",
+        "pivot": "necktie_center",
+        "params": [
+          "bowSway"
+        ],
+        "physics": {
+          "input": [
+            "bodyAngleX",
+            "bodyAngleZ"
+          ],
+          "segments": 2,
+          "stiffness": "high",
+          "drag": 0.5
+        },
+        "notes": "yellow necktie at chest (Canvas C)"
+      }
+    },
+    {
+      "id": "hair_under",
+      "zIndex": 26,
+      "parentId": "head_group",
+      "role": "hair_under",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "hair_back",
+          "torso",
+          "face_base",
+          "hair_side"
+        ],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "chain",
+        "pivot": "hair_root_back",
+        "params": [
+          "hairBack"
+        ],
+        "physics": null,
+        "notes": "the brown inner hair going on behind collar, neck and jaw; covered completely at rest, fills the gap when the head moves"
+      }
+    },
+    {
+      "id": "hair_back",
+      "zIndex": 60,
+      "parentId": "head_group",
+      "role": "hair_back",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f3",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [
+          "face_base",
+          "hair_side",
+          "bangs"
+        ],
+        "maxGenRatio": 0.5,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "chain",
+        "pivot": "hair_root_back",
+        "params": [
+          "hairBack"
+        ],
+        "physics": {
+          "input": [
+            "angleX",
+            "angleZ",
+            "bodyAngleX",
+            "bodyAngleZ"
+          ],
+          "segments": 4,
+          "stiffness": "low",
+          "drag": 0.35
+        },
+        "notes": "blonde back hair behind head, neck and shoulders (Canvas B)"
+      }
+    },
+    {
+      "id": "face_base",
+      "zIndex": 70,
+      "parentId": "face_group",
+      "role": "head_base",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f2",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [
+          "bangs",
+          "hair_side"
+        ],
+        "maxGenRatio": 0.5,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "clean face + ears + neck skin with nose and blush (Canvas B); below chin follows torso via neckFade"
+      }
+    },
+    {
+      "id": "hair_side",
+      "zIndex": 80,
+      "parentId": "face_group",
+      "role": "hair_side",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f3",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [
+          "bangs"
+        ],
+        "maxGenRatio": 0.35,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "chain",
+        "pivot": "hair_root_side",
+        "params": [
+          "hairSideL",
+          "hairSideR"
+        ],
+        "physics": {
+          "input": [
+            "angleX",
+            "angleZ",
+            "bodyAngleX"
+          ],
+          "segments": 4,
+          "stiffness": "low",
+          "drag": 0.3
+        },
+        "notes": "blonde side hair locks + viewer-right side ponytail with red hair tie (Canvas B)"
+      }
+    },
+    {
+      "id": "eyes",
+      "zIndex": 90,
+      "parentId": "eyes_group",
+      "role": "face_detail",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f2",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "eyeLOpen",
+          "eyeROpen",
+          "gazeX",
+          "gazeY"
+        ],
+        "physics": null,
+        "notes": "open eyes (both eyes combined, Canvas B); swap to eyes_half / eyes_closed during blink"
+      }
+    },
+    {
+      "id": "brows",
+      "zIndex": 100,
+      "parentId": "face_group",
+      "role": "brow",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f2",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "browY",
+          "browAngle",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "default eyebrows (both brows combined, Canvas B); kept active across expression swaps"
+      }
+    },
+    {
+      "id": "mouth",
+      "zIndex": 110,
+      "parentId": "mouth_group",
+      "role": "mouth_line",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f2",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "mouth_center",
+        "params": [
+          "mouthOpen",
+          "mouthForm"
+        ],
+        "physics": null,
+        "notes": "default closed smile mouth (Canvas B); swap to mouth_open when mouthOpen increases"
+      }
+    },
+    {
+      "id": "bangs",
+      "zIndex": 120,
+      "parentId": "face_group",
+      "role": "hair_front",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f3",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.35,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "chain",
+        "pivot": "bangs_root",
+        "params": [
+          "hairFront"
+        ],
+        "physics": {
+          "input": [
+            "angleX",
+            "angleY",
+            "angleZ"
+          ],
+          "segments": 2,
+          "stiffness": "mid",
+          "drag": 0.4
+        },
+        "notes": "front bangs with crown top completion under hat (Canvas B, dy=0)"
+      }
+    },
+    {
+      "id": "hat",
+      "zIndex": 130,
+      "parentId": "hat_group",
+      "role": "accessory",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_hidden",
+        "owner": "agy",
+        "extractGroup": "decomp_f3",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0.2,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hat_center",
+        "params": [
+          "angleX",
+          "angleY",
+          "hatSway"
+        ],
+        "physics": null,
+        "notes": "white mob cap with viewer-right red ribbon (Canvas B); regular default-visible part"
+      }
+    },
+    {
+      "id": "eyes_white",
+      "zIndex": 84,
+      "parentId": "eyes_group",
+      "role": "eye_split",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "eyes"
+        ],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [],
+        "physics": null,
+        "notes": "sclera inside the reach of the iris, painted through under it; clip mask of eyes_iris"
+      }
+    },
+    {
+      "id": "eyes_iris",
+      "zIndex": 86,
+      "parentId": "eyes_group",
+      "role": "eye_split",
+      "clipTo": "eyes_white",
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "eyes"
+        ],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "gazeX",
+          "gazeY"
+        ],
+        "physics": null,
+        "notes": "iris + pupil of both eyes without the catch-lights, continued behind the upper lash"
+      }
+    },
+    {
+      "id": "eyes_highlight",
+      "zIndex": 87,
+      "parentId": "eyes_group",
+      "role": "eye_split",
+      "clipTo": "eyes_white",
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "eyes"
+        ],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "gazeX",
+          "gazeY",
+          "exp:void"
+        ],
+        "physics": {
+          "input": [
+            "eyeLOpen",
+            "breath",
+            "angleZ"
+          ],
+          "segments": 1,
+          "stiffness": "high",
+          "drag": 0.25
+        },
+        "notes": "the white catch-lights of both eyes (trio): goes with the iris, trembles a little, taken away by exp:void"
+      }
+    },
+    {
+      "id": "eyes_lash",
+      "zIndex": 88,
+      "parentId": "eyes_group",
+      "role": "eye_split",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "eyes"
+        ],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [],
+        "physics": null,
+        "notes": "lashes, eye outline, lids and outer sclera (never moved by the gaze)"
+      }
+    },
+    {
+      "id": "eyelid_lines",
+      "zIndex": 74,
+      "parentId": "face_group",
+      "role": "skin_line",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "face_base"
+        ],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [],
+        "physics": null,
+        "notes": "crease above both eyes, lies on the skin and moves with face_base; not drawn while eyes_closed / eyes_smile (they have their own)"
+      }
+    },
+    {
+      "id": "eyes_closed",
+      "zIndex": 92,
+      "parentId": "eyes_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vclosed",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": "eyes"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "eyeLOpen",
+          "eyeROpen",
+          "eyeSmile"
+        ],
+        "physics": null,
+        "notes": "closed eyes lash lines (decomp-vclosed p03); replaces eyes while keeping face_base and default brows"
+      }
+    },
+    {
+      "id": "eyes_half",
+      "zIndex": 94,
+      "parentId": "eyes_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vhalf",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": "eyes"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "eyeLOpen",
+          "eyeROpen"
+        ],
+        "physics": null,
+        "notes": "half-closed eyes (decomp-vhalf p03); replaces eyes while keeping face_base and default brows"
+      }
+    },
+    {
+      "id": "mouth_open",
+      "zIndex": 112,
+      "parentId": "mouth_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vopen",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "mouth",
+        "allowRoi": "mouth"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "mouth_center",
+        "params": [
+          "mouthOpen"
+        ],
+        "physics": null,
+        "notes": "open mouth (decomp-vopen p05); replaces mouth while keeping face_base and default brows"
+      }
+    },
+    {
+      "id": "eyes_smile",
+      "zIndex": 96,
+      "parentId": "eyes_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vsmile",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": "eyes"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "eyeSmile"
+        ],
+        "physics": null,
+        "notes": "smiling-eye arcs (decomp-vsmile p03); whole-eye swap, no iris split"
+      }
+    },
+    {
+      "id": "mouth_smile",
+      "zIndex": 114,
+      "parentId": "mouth_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vsmile",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "mouth",
+        "allowRoi": "mouth"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "mouth_center",
+        "params": [
+          "mouthForm"
+        ],
+        "physics": null,
+        "notes": "closed smile, wider and higher than the neutral mouth (decomp-vsmile p05)"
+      }
+    },
+    {
+      "id": "brows_smile",
+      "zIndex": 108,
+      "parentId": "face_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vsmile",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": "brows"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "eyeSmile",
+          "browY",
+          "browAngle",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "raised smiling brows (decomp-vsmile p04)"
+      }
+    },
+    {
+      "id": "eyes_jito",
+      "zIndex": 95,
+      "parentId": "eyes_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vjito",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": "eyes"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "exp:jito",
+          "eyeLOpen",
+          "eyeROpen",
+          "eyeSmile"
+        ],
+        "physics": null,
+        "notes": "flat half-lidded stare (decomp-vjito p03); whole-eye swap, no iris split"
+      }
+    },
+    {
+      "id": "brows_worried",
+      "zIndex": 109,
+      "parentId": "face_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vworried",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": "brows"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "exp:worried",
+          "browY",
+          "browAngle",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "troubled brows, inner ends raised (decomp-vworried p04)"
+      }
+    },
+    {
+      "id": "mouth_flat",
+      "zIndex": 115,
+      "parentId": "mouth_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vmouth",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "mouth",
+        "allowRoi": "mouth"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "mouth_center",
+        "params": [
+          "exp:flat",
+          "mouthOpen"
+        ],
+        "physics": null,
+        "notes": "closed mouth, corners down (decomp-vmouth/flat p05)"
+      }
+    },
+    {
+      "id": "mouth_smirk",
+      "zIndex": 116,
+      "parentId": "mouth_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vmouth",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "mouth",
+        "allowRoi": "mouth"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "mouth_center",
+        "params": [
+          "exp:smirk",
+          "mouthOpen"
+        ],
+        "physics": null,
+        "notes": "one-sided grin with a fang on the viewer-right (decomp-vmouth/smirk p05)"
+      }
+    },
+    {
+      "id": "brows_angry",
+      "zIndex": 107,
+      "parentId": "face_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vmouth",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": "brows"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "exp:angry",
+          "browY",
+          "browAngle",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "angry brows, inner ends down (decomp-vmouth/flat p04; black outline toned to the brown of the other brows)"
+      }
+    },
+    {
+      "id": "eyes_teary",
+      "zIndex": 91,
+      "parentId": "eyes_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vtear",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": "eyes"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "exp:teary",
+          "exp:jito",
+          "eyeLOpen",
+          "eyeROpen",
+          "eyeSmile"
+        ],
+        "physics": null,
+        "notes": "open eyes welling up, tears on the lower lids (decomp-vtear/tear p03); whole-eye swap, no iris split; eyes_jito wins over it"
+      }
+    },
+    {
+      "id": "sweat_big",
+      "zIndex": 125,
+      "parentId": "face_group",
+      "role": "face_overlay",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vsweat",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "sweatBig"
+        ],
+        "physics": null,
+        "notes": "one large drop beside the temple, over the hair (decomp-vsweat/sweat-big p06); belongs to no expression"
+      }
+    },
+    {
+      "id": "sweat_small",
+      "zIndex": 126,
+      "parentId": "face_group",
+      "role": "face_overlay",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vsweat",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "sweatSmall"
+        ],
+        "physics": null,
+        "notes": "three small drops on forehead and cheeks, over the hair (decomp-vsweat/sweat-small p06); belongs to no expression"
+      }
+    },
+    {
+      "id": "eyes_half_void",
+      "zIndex": 97,
+      "parentId": "eyes_group",
+      "role": "void_patch",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "eyes_half"
+        ],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "exp:void"
+        ],
+        "physics": null,
+        "notes": "covers the catch-lights of eyes_half; shown exactly when that image is"
+      }
+    },
+    {
+      "id": "eyes_jito_void",
+      "zIndex": 98,
+      "parentId": "eyes_group",
+      "role": "void_patch",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "eyes",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "eyes_jito"
+        ],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "exp:void"
+        ],
+        "physics": null,
+        "notes": "covers the catch-lights of eyes_jito; shown exactly when that image is"
+      }
+    },
+    {
+      "id": "wing_left_glow",
+      "zIndex": 12,
+      "parentId": "wings_group",
+      "role": "glow",
+      "clipTo": null,
+      "blend": "add",
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "full",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "wing_left"
+        ],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "rotation",
+        "pivot": "wing_root_L",
+        "params": [
+          "breath",
+          "voice",
+          "wingGlow"
+        ],
+        "physics": null,
+        "notes": "light of the crystals and a halo around them, moves with the wing; 6-20 % by breath and voice"
+      }
+    },
+    {
+      "id": "wing_right_glow",
+      "zIndex": 22,
+      "parentId": "wings_group",
+      "role": "glow",
+      "clipTo": null,
+      "blend": "add",
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "full",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "wing_right"
+        ],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "rotation",
+        "pivot": "wing_root_R",
+        "params": [
+          "breath",
+          "voice",
+          "wingGlow"
+        ],
+        "physics": null,
+        "notes": "light of the crystals and a halo around them, moves with the wing; 6-20 % by breath and voice"
+      }
+    },
+    {
+      "id": "blush_strong",
+      "zIndex": 75,
+      "parentId": "face_group",
+      "role": "face_overlay",
+      "clipTo": null,
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "face",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "face_base"
+        ],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "blush"
+        ],
+        "physics": null,
+        "notes": "stronger blush on top of the painted one, with its strokes"
+      }
+    },
+    {
+      "id": "face_gloom",
+      "zIndex": 76,
+      "parentId": "face_group",
+      "role": "face_overlay",
+      "clipTo": null,
+      "blend": "multiply",
+      "defaultVisible": true,
+      "extract": {
+        "method": "programmatic",
+        "owner": "claude",
+        "extractGroup": null,
+        "roi": "face",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 0,
+        "align": "none",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [
+          "face_base"
+        ],
+        "variantOf": null,
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "exp:gloom"
+        ],
+        "physics": null,
+        "notes": "bluish shade from the forehead down to the eyes"
+      }
+    },
+    {
+      "id": "brows_closed",
+      "zIndex": 102,
+      "parentId": "face_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "optional": true,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vclosed",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": "brows"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "browY",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "spare brows from decomp-vclosed p04 (optional; default expression uses brows)"
+      }
+    },
+    {
+      "id": "brows_half",
+      "zIndex": 104,
+      "parentId": "face_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "optional": true,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vhalf",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": "brows"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "browY",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "spare brows from decomp-vhalf p04 (optional; default expression uses brows)"
+      }
+    },
+    {
+      "id": "brows_open",
+      "zIndex": 106,
+      "parentId": "face_group",
+      "role": "variant",
+      "clipTo": null,
+      "defaultVisible": false,
+      "optional": true,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_vopen",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": "brows"
+      },
+      "rigHints": {
+        "deformer": "swap",
+        "pivot": "head_center",
+        "params": [
+          "browY",
+          "browForm"
+        ],
+        "physics": null,
+        "notes": "spare brows from decomp-vopen p04 (optional; default expression uses brows)"
+      }
+    },
+    {
+      "id": "hair_back_tL",
+      "zIndex": 61,
+      "parentId": "head_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "hair_back",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hair_root_back",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for hair_back (Canvas B)"
+      }
+    },
+    {
+      "id": "face_base_tL",
+      "zIndex": 71,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "face_base",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for face_base (Canvas B)"
+      }
+    },
+    {
+      "id": "hair_side_tL",
+      "zIndex": 81,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "hair_side",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hair_root_side",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for hair_side (Canvas B)"
+      }
+    },
+    {
+      "id": "eyes_tL",
+      "zIndex": 91,
+      "parentId": "eyes_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for eyes (Canvas B)"
+      }
+    },
+    {
+      "id": "brows_tL",
+      "zIndex": 101,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for brows (Canvas B)"
+      }
+    },
+    {
+      "id": "mouth_tL",
+      "zIndex": 111,
+      "parentId": "mouth_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "mouth",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "mouth_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for mouth (Canvas B)"
+      }
+    },
+    {
+      "id": "bangs_tL",
+      "zIndex": 121,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "bangs",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "bangs_root",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for bangs (Canvas B)"
+      }
+    },
+    {
+      "id": "hat_tL",
+      "zIndex": 131,
+      "parentId": "hat_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnL",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "hat",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hat_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX < 0) for hat (Canvas B)"
+      }
+    },
+    {
+      "id": "hair_back_tR",
+      "zIndex": 61,
+      "parentId": "head_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "hair_back",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hair_root_back",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for hair_back (Canvas B)"
+      }
+    },
+    {
+      "id": "face_base_tR",
+      "zIndex": 71,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "face_base",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for face_base (Canvas B)"
+      }
+    },
+    {
+      "id": "hair_side_tR",
+      "zIndex": 81,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "hair_side",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hair_root_side",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for hair_side (Canvas B)"
+      }
+    },
+    {
+      "id": "eyes_tR",
+      "zIndex": 91,
+      "parentId": "eyes_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "eyes",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for eyes (Canvas B)"
+      }
+    },
+    {
+      "id": "brows_tR",
+      "zIndex": 101,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "brows",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "head_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for brows (Canvas B)"
+      }
+    },
+    {
+      "id": "mouth_tR",
+      "zIndex": 111,
+      "parentId": "mouth_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "mouth",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "mouth_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for mouth (Canvas B)"
+      }
+    },
+    {
+      "id": "bangs_tR",
+      "zIndex": 121,
+      "parentId": "face_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "bangs",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "bangs_root",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for bangs (Canvas B)"
+      }
+    },
+    {
+      "id": "hat_tR",
+      "zIndex": 131,
+      "parentId": "hat_group",
+      "role": "turn_key",
+      "clipTo": null,
+      "defaultVisible": false,
+      "extract": {
+        "method": "generate_variant",
+        "owner": "agy",
+        "extractGroup": "decomp_turnR",
+        "roi": "head",
+        "desc": null,
+        "hidden": [],
+        "marginPx": 0,
+        "marginUnder": [],
+        "maxGenRatio": 1,
+        "align": "identity",
+        "ccMin": null,
+        "review": false,
+        "dependsOn": [],
+        "variantOf": "hat",
+        "allowRoi": null
+      },
+      "rigHints": {
+        "deformer": "warp",
+        "pivot": "hat_center",
+        "params": [
+          "angleX",
+          "angleY"
+        ],
+        "physics": null,
+        "notes": "head-turn keyform (angleX > 0) for hat (Canvas B)"
+      }
+    }
+  ]
+}

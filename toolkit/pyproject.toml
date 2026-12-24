@@ -1,0 +1,28 @@
+[project]
+name = "layered-toolkit"
+version = "0.1.0"
+description = "Intake, ROI preparation, alignment, gen-mask and QC tools for layered avatar parts"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.8",
+  "pillow>=10",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+layered-toolkit = "layered_toolkit.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "layered_toolkit"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

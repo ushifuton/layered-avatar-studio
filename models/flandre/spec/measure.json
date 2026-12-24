@@ -1,0 +1,30 @@
+{
+  "_note": "Stage-2 measurements on the normalized 2496x1664 F1 canvas (see source/normalize.json). ROI = [x, y, w, h]; anchor = [x, y]. After editing, regenerate parts.json with: node models/flandre/spec/gen-parts.mjs models/flandre/spec/parts.json",
+  "rois": {
+    "head": [700, 0, 1100, 1100],
+    "torso": [725, 564, 1100, 1100],
+    "face": [1000, 320, 480, 330],
+    "eyes": [1025, 405, 415, 115],
+    "brows": [1055, 345, 360, 65],
+    "mouth": [1185, 550, 125, 70],
+    "hat": [835, 0, 885, 425]
+  },
+  "anchors": {
+    "waist_center": [1240, 1195],
+    "neck_base": [1245, 710],
+    "head_center": [1240, 445],
+    "eye_center_L": [1124, 464],
+    "eye_center_R": [1352, 452],
+    "mouth_center": [1247, 580],
+    "hair_root_back": [1235, 100],
+    "hair_root_side": [1240, 210],
+    "ponytail_root": [1585, 235],
+    "bangs_root": [1236, 175],
+    "hat_center": [1245, 180],
+    "necktie_center": [1236, 825],
+    "skirt_waist": [1240, 1195],
+    "wing_root_L": [935, 735],
+    "wing_root_R": [1575, 740]
+  },
+  "jawLine": [[1130, 594], [1140, 600], [1160, 612], [1177, 620], [1200, 630], [1220, 638], [1240, 645], [1250, 646.5], [1262, 643], [1280, 636], [1300, 626], [1320, 613], [1340, 601], [1365, 582]]
+}
