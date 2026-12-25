@@ -167,3 +167,11 @@ export const ALL_MOTIONS: Readonly<Record<string, MotionClip>> = {
   ...MOTIONS,
   ...IDLE_MOTIONS,
 };
+
+/** Models that never hop, neither by button nor by click nor by cue: flandre's drawing ends at the thighs, a hop shows the cut (owner, 12/24). The clip itself stays. */
+export const NO_HOP: readonly string[] = ['flandre'];
+
+/** The motions a model offers: the list in the GUI and the names a speech cue may use. */
+export function offeredMotions<T>(model: string, motions: Readonly<Record<string, T>>): Record<string, T> {
+  return Object.fromEntries(Object.entries(motions).filter(([id]) => id !== 'hop' || !NO_HOP.includes(model)));
+}

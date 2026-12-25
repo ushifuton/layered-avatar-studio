@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildAutoRig } from '../src/engine/autorig';
 import { LipTrack, parseVowelTimeline } from '../src/engine/lipsync';
 import { MotionDriver } from '../src/engine/motion';
+import { offeredMotions } from '../src/engine/motions';
 import { expressionAt, loudness, parseCues, talkTimeline } from '../src/engine/talk';
 import { isServed } from '../src/server/models';
 import { TalkInbox } from '../src/server/talk-inbox';
@@ -114,6 +115,23 @@ describe('speech files', () => {
     expect(parseCues({}, known).warnings).toHaveLength(1);
   });
 
+  it('motion cues: alone or beside expression and sweat, sorted; of several parts only the bad one is dropped', () => {
+    const moves = { flutter: 1, nod: 1 };
+    const r = parseCues([{ t: 4, motion: 'nod' }, { t: 1, motion: 'flutter' }, { t: 2, expression: 'smile', sweat: 'big', motion: 'flutter' }, { t: 3, expression: 'neutral', motion: 'nod' }], known, moves);
+    expect(r).toEqual({ cues: [{ t: 2, expression: 'smile' }, { t: 3, expression: null }], sweat: [{ t: 2, sweat: 'big' }], motions: [{ t: 1, motion: 'flutter' }, { t: 2, motion: 'flutter' }, { t: 3, motion: 'nod' }, { t: 4, motion: 'nod' }], warnings: [] });
+    const bad = parseCues([{ t: 1, motion: 'zzz' }, { t: 2, motion: 'zzz', expression: 'smile', sweat: 'small' }, { t: 3, motion: 'nod', expression: 'zzz', sweat: 'zzz' }, { t: 4, motion: 'constructor' }, { t: 5, motion: 7 }, { motion: 'nod' }, { t: -1, motion: 'nod' }, { t: 6, motion: 'nod', expression: 5 }], known, moves);
+    expect(bad).toMatchObject({ cues: [{ t: 2, expression: 'smile' }], sweat: [{ t: 2, sweat: 'small' }], motions: [{ t: 3, motion: 'nod' }, { t: 6, motion: 'nod' }] });
+    expect(bad.warnings).toHaveLength(9); expect(bad.warnings[0]).toBe('cue 1: unknown motion "zzz", ignored');
+    expect(parseCues([{ t: 0, expression: 'smile' }], known, moves)).toEqual({ cues: [{ t: 0, expression: 'smile' }], sweat: [], warnings: [] }); // no motions, no trace of them
+  });
+
+  it('motion cues: the names are those of the GUI list; no hop for flandre', () => {
+    const rig = buildAutoRig(J('models/flandre/spec/parts.json'), J('models/flandre/build/manifest.json')), ids = Object.keys(rig.motions!);
+    const all = ids.map((motion, t) => ({ t, motion })), r = parseCues(all, {}, offeredMotions('flandre', rig.motions!));
+    expect(ids).toContain('hop'); expect(r.motions!.map(m => m.motion)).toEqual(ids.filter(id => id !== 'hop')); expect(r.warnings).toEqual([`cue ${ids.indexOf('hop') + 1}: unknown motion "hop", ignored`]);
+    expect(parseCues(all, {}, offeredMotions('tenshi', rig.motions!)).warnings).toEqual([]);
+  });
+
   it('every name of the performer shows something on flandre', () => {
     const rig = buildAutoRig(J('models/flandre/spec/parts.json'), J('models/flandre/build/manifest.json'));
     const names = ['neutral', 'smile', 'shy', 'surprise', 'halfLidded', 'angry', 'sad', 'wink'];
@@ -158,5 +176,52 @@ describe('cues on the driver (flandre)', () => {
   it('the body and the head move exactly as without the speech until an idle face would have come', () => {
     const a = make(5), b = make(5); b.speak(talk(8), { cues: [{ t: 0, expression: 'smile' }] });
     for (let i = 0; i < 8 * 60; i++) { const p = { ...a.step(1 / 60) }, q = b.step(1 / 60); if ((a as any).calm.face) break; for (const k of ['angleX', 'angleY', 'angleZ', 'bodyAngleX', 'bodyAngleZ']) expect(q[k]).toBe(p[k]); }
+  });
+
+  /** Start times (s of the voice) of the motions while `frames` run; `now` gives the voice time of the coming frame. */
+  const starts = (d: MotionDriver, frames: number, now: (i: number) => number) => {
+    const log: [string, number][] = []; let s = 0; d.onMotionChange = id => { if (id) log.push([id, s]); };
+    for (let i = 0; i < frames; i++) { s = now(i); d.step(1 / 60); }
+    return log;
+  };
+  const cue = (list: object[]) => parseCues(list, rig.expressions!, offeredMotions('flandre', rig.motions!));
+
+  it('motion cues start once each at their time, on the driver clock and on an audio clock', () => {
+    const c = cue([{ t: 5, motion: 'nod' }, { t: 0, motion: 'flutter' }, { t: 2.5, motion: 'tilt', expression: 'smile', sweat: 'big' }, { t: 30, motion: 'nod' }]);
+    let clock = -0.05; // as in talk-client: the sound starts a little after speak()
+    for (const audio of [false, true]) {
+      const d = make(3); d.speak(talk(8), audio ? { ...c, clock: () => clock } : c);
+      const log = starts(d, 12 * 60, i => (audio ? (clock = i / 60 - 0.05) : (i + 1) / 60));
+      expect(log.map(l => l[0])).toEqual(['flutter', 'tilt', 'nod']); // the one after the end of the voice never comes
+      [0, 2.5, 5].forEach((t, i) => { expect(log[i][1]).toBeGreaterThanOrEqual(t - 1e-6); expect(log[i][1]).toBeLessThan(t + 0.034); });
+    }
+  });
+
+  it('a motion cue is the GUI button pressed at that moment: the same frames, the voice keeps the mouth', () => {
+    for (const id of ['flutter', 'talk', 'sigh']) {
+      const a = make(7), b = make(7); a.speak(talk(6)); b.speak(talk(6), cue([{ t: 2, motion: id }])); let pressed = false, open = 1;
+      for (let i = 1; i <= 9 * 60; i++) {
+        if (!pressed && (a as any).voice?.t + 1 / 60 >= 2) { a.playMotion(id); pressed = true; }
+        const p = { ...a.step(1 / 60) }, q = b.step(1 / 60); expect(q).toEqual(p); expect(b.activeMotion).toBe(a.activeMotion);
+        if (i > 60 && i < 350) open = Math.min(open, q.mouthOpen);
+      }
+      expect(pressed).toBe(true); expect(open).toBeGreaterThan(0.9);
+    }
+  });
+
+  it('motion cues leave expression and sweat cues alone, and stop with the voice; a begun one plays to its end', () => {
+    const base = [{ t: 1, expression: 'jito' }, { t: 2, sweat: 'big' }, { t: 4, expression: 'neutral', sweat: 'off' }], a = make(6), b = make(6);
+    a.speak(talk(8), cue(base)); b.speak(talk(8), cue([...base, { t: 1.5, motion: 'flutter' }, { t: 3.9, motion: 'flutter' }]));
+    for (let i = 0; i < 480; i++) { const p = { ...a.step(1 / 60) }, q = b.step(1 / 60); for (const k of ['exp:jito', 'sweatBig', 'mouthOpen']) expect(q[k]).toBe(p[k]); }
+    const d = make(6); d.speak(talk(8), cue([{ t: 0.5, motion: 'flutter' }, { t: 3, motion: 'nod' }]));
+    for (let i = 0; i < 60; i++) d.step(1 / 60); d.stopSpeaking(); expect(d.activeMotion).toBe('flutter');
+    expect(starts(d, 300, i => i / 60)).toEqual([]); expect(d.activeMotion).toBeNull();
+  });
+
+  it('a page that joins late, or slept, plays only what is due now; of several due at once the last', () => {
+    const c = cue([{ t: 0, motion: 'nod' }, { t: 3, motion: 'tilt' }, { t: 3.4, motion: 'flutter' }, { t: 5, motion: 'nod' }, { t: 20, motion: 'shake' }]);
+    const run = (from: number) => { const d = make(2); let s = from; d.speak(talk(30), { ...c, clock: () => s }); return { d, log: (n: number) => starts(d, n, i => (s = from + i / 60)), jump: (t: number) => { from = t; } }; };
+    expect(run(0.6).log(60).map(l => l[0])).toEqual(['nod']); expect(run(1.5).log(60)).toEqual([]);
+    const r = run(3.5); expect(r.log(120).map(l => l[0])).toEqual(['flutter', 'nod']); r.jump(25); expect(r.log(60)).toEqual([]);
   });
 });

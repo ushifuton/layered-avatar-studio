@@ -3,14 +3,15 @@
 // clock; other open pages move along silently.
 import { LipTrack } from '../engine/lipsync';
 import type { MotionDriver } from '../engine/motion';
-import { parseCues, talkTimeline, type ExpressionCue, type SweatCue } from '../engine/talk';
+import { offeredMotions } from '../engine/motions';
+import { parseCues, talkTimeline, type ExpressionCue, type MotionCue, type SweatCue } from '../engine/talk';
 import type { TalkEvent, TalkReply } from '../server/talk-inbox';
 
 export interface TalkState { playing: string | null; blocked: boolean; offline: boolean }
 /** auto = sound when the server picks this page, mute = never, force = always (e.g. preview and OBS on different speakers). */
 export type TalkSound = 'auto' | 'mute' | 'force';
 
-interface Prepared { audio: AudioBuffer; track: LipTrack; cues: ExpressionCue[]; sweat: SweatCue[]; warnings: string[] }
+interface Prepared { audio: AudioBuffer; track: LipTrack; cues: ExpressionCue[]; sweat: SweatCue[]; motions?: MotionCue[]; warnings: string[] }
 interface Current { id: string; name: string; ready: Prepared | null; begun: boolean }
 
 const IDLE_POLL = 500, BUSY_POLL = 250;
@@ -125,8 +126,8 @@ export class TalkClient {
     const [wav, vowels, cues] = await Promise.all([get('wav').then(r => r.arrayBuffer()), json('vowels'), json('cues')]);
     const audio = await this.ctx.decodeAudioData(wav).catch(() => { throw new Error('the WAV cannot be decoded'); });
     const tl = talkTimeline(vowels, audio.getChannelData(0), audio.sampleRate);
-    const c = cues === undefined ? { cues: [], sweat: [], warnings: [] } : parseCues(cues, this.driver.expressions);
-    return { audio, track: new LipTrack(tl.timeline, { vowels: tl.vowels }), cues: c.cues, sweat: c.sweat, warnings: [...warnings, ...tl.warnings, ...c.warnings] };
+    const c: ReturnType<typeof parseCues> = cues === undefined ? { cues: [], sweat: [], warnings: [] } : parseCues(cues, this.driver.expressions, offeredMotions(this.model, this.driver.motions));
+    return { audio, track: new LipTrack(tl.timeline, { vowels: tl.vowels }), cues: c.cues, sweat: c.sweat, motions: c.motions, warnings: [...warnings, ...tl.warnings, ...c.warnings] };
   }
 
   private begin(cur: Current, p: Prepared, from: number, loud: boolean, voice: boolean): void {
@@ -153,7 +154,7 @@ export class TalkClient {
       clock = () => (performance.now() - at) / 1000 + from;
       setTimeout(ended, left * 1000);
     }
-    this.driver.speak(p.track, { clock, cues: p.cues, sweat: p.sweat });
+    this.driver.speak(p.track, { clock, cues: p.cues, sweat: p.sweat, motions: p.motions });
     this.set({ playing: cur.name });
     if (voice) void this.report(cur.id, { type: 'started', duration: p.audio.duration, warnings: p.warnings });
   }

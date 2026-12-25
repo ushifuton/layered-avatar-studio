@@ -5,7 +5,7 @@
 import { CalmIdle } from './calm-idle';
 import { sampleClip } from './keyframe';
 import type { LipTrack } from './lipsync';
-import { expressionAt, sweatAt, type ExpressionCue, type Sweat, type SweatCue } from './talk';
+import { expressionAt, sweatAt, type ExpressionCue, type MotionCue, type Sweat, type SweatCue } from './talk';
 import { ADDITIVE_TRACKS, ALL_MOTIONS, IDLE_MOTIONS, MOTIONS, type MotionClip } from './motions';
 import { PARAMS, clampParam, defaultParams, type Params } from './params';
 import { PhysicsRig, TENSHI_CHAINS, type ChainConfig } from './physics';
@@ -20,6 +20,8 @@ function noise(t: number, seed: number): number {
   return (h(i) * (1 - u) + h(i + 1) * u) * 2 - 1;
 }
 const fbm = (t: number, s: number) => noise(t, s) * 0.7 + noise(t * 2.3, s + 9) * 0.3;
+/** Seconds a motion cue may come late (a page that joins the line, a tab that was asleep); older ones are skipped. */
+const CUE_LATE = 1;
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
 
 /**
@@ -201,7 +203,7 @@ export class MotionDriver {
   }
   /** Calm idle of the rig (LayeredRig.idle); null = random drift and gaze jumps (tenshi). */
   private calm: CalmIdle | null = null;
-  private voice: { track: LipTrack; t: number; clock: (() => number) | null; cues: readonly ExpressionCue[] | null; sweat: readonly SweatCue[] } | null = null;
+  private voice: { track: LipTrack; t: number; clock: (() => number) | null; cues: readonly ExpressionCue[] | null; sweat: readonly SweatCue[]; motions: readonly MotionCue[]; nextMotion: number } | null = null;
   private voiceW = 0; // 0 … 1: how far the voice owns the mouth
   private voiceLevel = 0; // loudness of the voice, slowed down (param `voice`)
   private nextIdleAt = 7.0;
@@ -317,9 +319,11 @@ export class MotionDriver {
    * With `cues` (sorted by t) they alone decide the expression until the voice ends: each one holds until the
    * next, nothing is shown before the first, and the idle keeps moving the body but shows no face of its own.
    * `sweat` (sorted by t) does the same for the sweat alone, from its first cue on; expressions and idle do not notice.
+   * `motions` (sorted by t) are started once each at their time, just like playMotion: a new one replaces the one still
+   * playing, and one that has begun plays to its end even if the voice is over.
    */
-  speak(track: LipTrack, opt: { at?: number; clock?: () => number; cues?: readonly ExpressionCue[]; sweat?: readonly SweatCue[] } = {}): void {
-    this.voice = { track, t: opt.at ?? 0, clock: opt.clock ?? null, cues: opt.cues?.length ? opt.cues : null, sweat: opt.sweat ?? [] };
+  speak(track: LipTrack, opt: { at?: number; clock?: () => number; cues?: readonly ExpressionCue[]; sweat?: readonly SweatCue[]; motions?: readonly MotionCue[] } = {}): void {
+    this.voice = { track, t: opt.at ?? 0, clock: opt.clock ?? null, cues: opt.cues?.length ? opt.cues : null, sweat: opt.sweat ?? [], motions: opt.motions ?? [], nextMotion: 0 };
   }
 
   /** Stops lip sync; the mouth goes back to the expression. */
@@ -378,6 +382,11 @@ export class MotionDriver {
     const vc = this.voice, vt = vc ? (vc.clock ? vc.clock() : vc.t + dt) : 0;
     const cue = vc?.cues ? expressionAt(vc.cues, vt) : undefined;
     const wet = vc ? sweatAt(vc.sweat, vt) : undefined, sweat = wet === undefined ? this.sweat : wet;
+    if (vc) {
+      let due: MotionCue | null = null;
+      while (vc.nextMotion < vc.motions.length && vc.motions[vc.nextMotion].t <= vt) due = vc.motions[vc.nextMotion++];
+      if (due && vt - due.t <= CUE_LATE) this.playMotion(due.motion);
+    }
     const calm = this.calm;
     if (calm && !calm.cfg.rock) p.bodyAngleZ *= calm.cfg.sway ?? 1;
     if (calm) {

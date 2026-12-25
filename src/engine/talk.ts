@@ -7,6 +7,8 @@ export interface ExpressionCue { t: number; expression: string | null }
 /** The sweat overlays (tear-sweat, 12/23); null = none. They go with every expression and belong to none. */
 export type Sweat = 'big' | 'small' | 'both' | null;
 export interface SweatCue { t: number; sweat: Sweat }
+/** `motion` = id of a clip, played once from t on. */
+export interface MotionCue { t: number; motion: string }
 
 /** Expression in force at t (cues sorted by t). */
 export function expressionAt(cues: readonly ExpressionCue[], t: number): string | null {
@@ -31,28 +33,32 @@ const ALIASES: Record<string, string | null> = { neutral: null, halfLidded: 'jit
 const SWEAT: Record<string, Sweat> = { big: 'big', small: 'small', both: 'both', off: null };
 
 /**
- * Reads the cue file: `{ t, expression }`, `{ t, sweat }` or both in one entry, in any order. The two lists do not touch each
- * other. A bad entry is dropped with a warning (of two halves only the bad one): a typo must not silence the whole line.
+ * Reads the cue file: `{ t, expression }`, `{ t, sweat }`, `{ t, motion }` or several of them in one entry, in any order. The
+ * lists do not touch each other. A bad entry is dropped with a warning (of several parts only the bad one): a typo must not
+ * silence the whole line. `moves` = the motions on offer (offeredMotions); `motions` is only there when the file has some.
  */
-export function parseCues(input: unknown, known: Readonly<Record<string, unknown>>): { cues: ExpressionCue[]; sweat: SweatCue[]; warnings: string[] } {
-  const warnings: string[] = [], cues: ExpressionCue[] = [], sweat: SweatCue[] = [];
+export function parseCues(input: unknown, known: Readonly<Record<string, unknown>>, moves: Readonly<Record<string, unknown>> = {}): { cues: ExpressionCue[]; sweat: SweatCue[]; motions?: MotionCue[]; warnings: string[] } {
+  const warnings: string[] = [], cues: ExpressionCue[] = [], sweat: SweatCue[] = [], motions: MotionCue[] = [];
   if (!Array.isArray(input)) return { cues, sweat, warnings: ['cues: not a list, ignored'] };
-  input.forEach((c: { t?: unknown; expression?: unknown; sweat?: unknown } | null, i) => {
-    const t = c?.t, name = c?.expression, wet = c?.sweat;
-    if (typeof t !== 'number' || !Number.isFinite(t) || t < 0 || (typeof name !== 'string' && wet === undefined)) { warnings.push(`cue ${i + 1}: needs t (seconds, 0 or more) and expression or sweat, ignored`); return; }
+  input.forEach((c: { t?: unknown; expression?: unknown; sweat?: unknown; motion?: unknown } | null, i) => {
+    const t = c?.t, name = c?.expression, wet = c?.sweat, move = c?.motion;
+    if (typeof t !== 'number' || !Number.isFinite(t) || t < 0 || (typeof name !== 'string' && wet === undefined && move === undefined)) { warnings.push(`cue ${i + 1}: needs t (seconds, 0 or more) and expression, sweat or motion, ignored`); return; }
     if (wet !== undefined) {
       if (typeof wet === 'string' && Object.hasOwn(SWEAT, wet)) sweat.push({ t, sweat: SWEAT[wet] });
       else warnings.push(`cue ${i + 1}: unknown sweat ${JSON.stringify(wet)} (big, small, both, off), ignored`);
-      if (name === undefined) return;
-      if (typeof name !== 'string') { warnings.push(`cue ${i + 1}: expression is not a name, ignored`); return; }
     }
-    if (typeof name !== 'string') return;
+    if (move !== undefined) {
+      if (typeof move === 'string' && Object.hasOwn(moves, move)) motions.push({ t, motion: move });
+      else warnings.push(`cue ${i + 1}: unknown motion ${JSON.stringify(move)}, ignored`);
+    }
+    if (name === undefined) return;
+    if (typeof name !== 'string') { warnings.push(`cue ${i + 1}: expression is not a name, ignored`); return; }
     const id = Object.hasOwn(ALIASES, name) ? ALIASES[name] : name;
     if (id !== null && !Object.hasOwn(known, id)) { warnings.push(`cue ${i + 1}: unknown expression "${name}", ignored`); return; }
     cues.push({ t, expression: id });
   });
-  cues.sort((a, b) => a.t - b.t); sweat.sort((a, b) => a.t - b.t);
-  return { cues, sweat, warnings };
+  cues.sort((a, b) => a.t - b.t); sweat.sort((a, b) => a.t - b.t); motions.sort((a, b) => a.t - b.t);
+  return { cues, sweat, ...(motions.length ? { motions } : {}), warnings };
 }
 
 /** Loudness of the sound itself, 100 frames per second, on the scale and with the decay of `vol` in .vowels.json. */

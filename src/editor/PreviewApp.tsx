@@ -9,6 +9,7 @@ import {
   ALL_MOTIONS, EXPRESSIONS, IDLE_MOTIONS, MOTIONS, MotionDriver, softLimit, softLimitInput, type MotionToggles,
 } from '../engine/motion';
 import { LipTrack, parseVowelTimeline, type VowelTimeline } from '../engine/lipsync';
+import { NO_HOP, offeredMotions } from '../engine/motions';
 import { parseCues } from '../engine/talk';
 import { PARAMS, defaultParams, type Params } from '../engine/params';
 import { TENSHI_CHAINS, type PhysicsSettings } from '../engine/physics';
@@ -84,9 +85,6 @@ const TOGGLE_LABELS: [keyof MotionToggles, string][] = [
   ['pointer', 'ポインター追従'],
   ['autoIdle', 'アイドル変化'],
 ];
-
-/** Models that never hop here, neither by button nor by click: flandre's drawing ends at the thighs, a hop shows the cut (owner, 12/24). The clip itself stays. */
-const NO_HOP: readonly string[] = ['flandre'];
 
 const GROUPS = [...new Set(PARAMS.map(p => p.group))];
 
@@ -384,8 +382,8 @@ export function PreviewApp({ model }: { model: string }) {
     [loaded],
   );
   const primaryMotions = useMemo(
-    () => Object.values(rigMotions).filter(m => !m.idle && (canHop || m.id !== 'hop')),
-    [rigMotions, canHop],
+    () => Object.values(offeredMotions(model, rigMotions)).filter(m => !m.idle),
+    [rigMotions, model],
   );
   const idleMotions = useMemo(
     () => Object.values(rigMotions).filter(m => Boolean(m.idle)),
@@ -615,7 +613,7 @@ export function PreviewApp({ model }: { model: string }) {
       stopMotion: () => driver.stopMotion(),
       triggerHop: () => driver.triggerHop(),
       /** Lip sync on the driver's own clock (frame-by-frame capture); `at` = time of the sound before the first step. */
-      speak: (timeline: unknown, opt: { vowels?: boolean; at?: number; cues?: unknown } = {}) => driver.speak(new LipTrack(parseVowelTimeline(timeline), { vowels: opt.vowels }), { at: opt.at, ...(opt.cues ? parseCues(opt.cues, driver.expressions) : {}) }),
+      speak: (timeline: unknown, opt: { vowels?: boolean; at?: number; cues?: unknown } = {}) => driver.speak(new LipTrack(parseVowelTimeline(timeline), { vowels: opt.vowels }), { at: opt.at, ...(opt.cues ? parseCues(opt.cues, driver.expressions, offeredMotions(model, driver.motions)) : {}) }),
       stopSpeaking: () => driver.stopSpeaking(),
       setPointer: (nx: number, ny: number, dragging = false) => driver.setPointer(nx, ny, dragging),
       clearPointer: () => driver.clearPointer(),
