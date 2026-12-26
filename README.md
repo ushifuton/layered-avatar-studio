@@ -51,7 +51,7 @@ cd layered-avatar-studio
 npm install
 ```
 
-2. GitHub Releases からモデル配布 zip（例: `layered-avatar-flandre-vX.Y.Z.zip`）をダウンロードし、同梱の `MODEL_LICENSE.md` を確認のうえ、リポジトリの `models/` 直下へ展開します（展開後に `models/flandre/parts/*.png` と `models/flandre/spec/parts.json` が揃う形）。
+2. GitHub Releases からモデル配布 zip（例: `flandre-model.zip`）をダウンロードし、同梱の `MODEL_LICENSE.md` を確認のうえ、リポジトリの `models/` 直下へ展開します（展開後に `models/flandre/parts/*.png` と `models/flandre/spec/parts.json` が揃う形）。
 
 3. ローカル開発サーバーを起動します。
 

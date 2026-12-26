@@ -42,8 +42,8 @@ npm install
 
 ## 3. モデル配置
 
-1. GitHub Releases から最新の `layered-avatar-flandre-v*.zip` をダウンロードし、同梱の `MODEL_LICENSE.md` を利用者に確認してもらう。
-2. zip の中身（`flandre/` フォルダ）を、リポジトリの `models/` 直下に展開する。
+1. [GitHub Releases](https://github.com/ushifuton/layered-avatar-studio/releases/latest) から `flandre-model.zip` をダウンロードし、同梱の `MODEL_LICENSE.md` を利用者に確認してもらう。
+2. zip の中の `flandre/` フォルダを、リポジトリの `models/` 直下に展開する。`models/flandre/` は clone の時点で存在し、設定ファイル 6 つが重なるが、内容は同じなので上書きしてよい（Windows の例：`Expand-Archive flandre-model.zip models -Force`）。
 3. 配置後に以下が存在することを確認する：
    - `models/flandre/MODEL_LICENSE.md`（モデル専用の利用条件）
    - `models/flandre/spec/parts.json`（パーツ定義）
