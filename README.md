@@ -18,30 +18,18 @@
 
 ## クイックスタート
 
-利用スタイルに合わせて 2 つの入り口を用意しています。
-
-### A. 環境構築なしで試す（GitHub Pages 版・準備中）
-
-Node.js や Git を入れずに、GitHub Pages のビルド済みページをブラウザで開くだけで動かせます。
-
-- **デモ URL**: *（GitHub Pages の静的ビルド公開後にここへ記載予定）*
-- **使える機能**: 待機モーション、ドラッグ／ポインター追従、表情・モーション切替、背景切替・透過表示（OBS ブラウザソース対応）
-- **利用できない機能**: **喋る連携（Speech Inbox：`models/<name>/talk/inbox` 経由の音声・口パク連動）はローカル開発サーバーが必要なため、GitHub Pages 版では使用できません。** 喋る連携を使う場合は下の「B. ローカル環境で動かす」をご利用ください。
-
-### B. ローカル環境で動かす（リポジトリ＋モデル zip・フル機能）
-
-喋る連携や独自モデルの編集・リグ書き出しまで使いたい方向けの手順です。
+ローカル環境でリポジトリとモデル zip を組み合わせて動かす手順です（待機・表情操作・透過出力・喋る連携・独自モデルの編集までフル機能を利用できます）。
 
 > **AI エージェントでセットアップする場合**:
 > - 環境構築〜動作確認: [SETUP.md](SETUP.md)（Muse や Claude Code などの AI エージェントに読ませて一貫実行する用）
 > - 音声合成（Irodori-TTS）と喋る連携（Speech Inbox）: [VOICE.md](VOICE.md)（声の設計〜モデルに喋らせるまでの手順書）
 
-#### 動作要件
+### 動作要件
 
 - **Node.js 22.17 以上**（必須）
 - **Python 3.10 以上 + `uv`**（独自モデル作成で `toolkit/` や `tools/gemini-gen.py` を使う場合のみ）
 
-#### セットアップ手順
+### セットアップ手順
 
 1. リポジトリを取得して依存関係をインストールします。
 
@@ -51,7 +39,7 @@ cd layered-avatar-studio
 npm install
 ```
 
-2. GitHub Releases からモデル配布 zip（例: `flandre-model.zip`）をダウンロードし、同梱の `MODEL_LICENSE.md` を確認のうえ、リポジトリの `models/` 直下へ展開します（展開後に `models/flandre/parts/*.png` と `models/flandre/spec/parts.json` が揃う形）。
+2. [GitHub Releases](https://github.com/ushifuton/layered-avatar-studio/releases/latest) からモデル配布 zip（`flandre-model.zip`）をダウンロードし、同梱の [MODEL_LICENSE.md](models/flandre/MODEL_LICENSE.md) を確認のうえ、リポジトリの `models/` 直下へ展開します（展開後に `models/flandre/parts/*.png` と `models/flandre/spec/parts.json` が揃う形）。
 
 3. ローカル開発サーバーを起動します。
 
@@ -92,7 +80,7 @@ http://127.0.0.1:5183/?model=flandre&bg=none&ui=0
 ## コマンド一覧
 
 ```sh
-npm run dev                             # 開発サーバー起動（http://127.0.0.1:5183/）
+npm run dev                             # 開発サーバー起動（フランドール表示は http://127.0.0.1:5183/?model=flandre）
 npm run pack-model -- models/flandre    # パーツ PNG を手動で不透明範囲へ切り詰めて build/ を生成
 npm run export-rig -- models/flandre    # リグ定義を models/flandre/rig.layered.json へ書き出し
 npm run typecheck                       # TypeScript 型チェック（tsc --noEmit）
@@ -161,4 +149,4 @@ GitHub Release で配布するモデル zip には、モデル専用の利用条
 
 ### サードパーティ・移植元
 
-本プロジェクトの一部設計・移植予定部品は [mesh-avatar-studio](https://github.com/shinshin86/mesh-avatar-studio)（MIT License, Copyright (c) 2026 Yuki Shindo）に基づいています。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+本プロジェクトの一部設計および移植部品は [mesh-avatar-studio](https://github.com/shinshin86/mesh-avatar-studio)（MIT License, Copyright (c) 2026 Yuki Shindo）に基づいています。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
