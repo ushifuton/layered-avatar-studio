@@ -147,6 +147,8 @@ GitHub Release で配布するモデル zip には、モデル専用の利用条
   - 原作クレジット: **東方Project（上海アリス幻樂団）**
   - 東方Project 二次創作ガイドライン準拠・非商用・無断再配布禁止・AI 学習への転用禁止
 
+> **再配布の範囲について**: リポジトリ本体にコミットされているファイル（`models/flandre/spec/` 配下のモデル設定ファイルおよび背景画像 `public/backgrounds/flandre-room.jpg` を含む）は、リポジトリの一部としてそのまま再配布可能です。`MODEL_LICENSE.md` の無断再配布禁止は、GitHub Release の zip で配布するモデルデータ（パーツ画像および原画）に適用されます。
+
 ### サードパーティ・移植元
 
 本プロジェクトの一部設計および移植部品は [mesh-avatar-studio](https://github.com/shinshin86/mesh-avatar-studio)（MIT License, Copyright (c) 2026 Yuki Shindo）に基づいています。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
